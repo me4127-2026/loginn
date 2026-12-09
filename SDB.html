@@ -1073,13 +1073,25 @@ function toggleExamSummary(){
       return;
     }
 
-    function getMarksById(testId, max){
-      const test = res.tests.find(t => t.id === testId);
-      if(!test) return { text:"-", val:null };
-      if(test.evaluated) return { text:`${test.score ?? 0} / ${max}`, val:test.score ?? 0 };
-      if(test.globallyAttempted) return { text:`0 / ${max}`, val:0 };
-      return { text:"-", val:null };
-    }
+function getMarksById(testId, max){
+  const test = res.tests.find(t => t.id === testId);
+
+  if(!test) {
+    return { text:"-", val:null };
+  }
+
+  // Show marks only after evaluation.
+  // If evaluated but this student has no result row, show zero.
+  if(test.evaluated) {
+    const score = Number(test.score ?? 0);
+    return {
+      text: `${score} / ${max}`,
+      val: score
+    };
+  }
+
+  return { text:"-", val:null };
+}
 
     const ct1 = getMarksById("CT1", 5);
     const ct2 = getMarksById("CT2", 5);
