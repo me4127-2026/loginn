@@ -1,1 +1,1 @@
-const BACKEND_URL = "https://script.google.com/macros/s/AKfycbxGlrTU2F5f9DcghmxbdkfUpAGCcsBvvESHiwLdi54s4ls2bsQG4wrrNjDCUJd2rzJlIg/exec"
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzuSWXiRBS1W_qcvJ9GMBeY_-0RQ0417KGDFpI4SH8FumxWRu5hqEYuX3iOz81CDGB2SA/exec"
