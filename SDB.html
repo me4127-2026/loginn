@@ -1102,7 +1102,7 @@ function getMarksById(testId, max){
 
     const internal = 0.5 * ((ct1.val || 0) + (ct2.val || 0) + (ct3.val || 0) + (ct4.val || 0));
     const ownTotal = internal + (mid.val || 0) + (end.val || 0);
-    const overall = Number(m.overallTotal || (ownTotal + Number(m.profTotal || 0)));
+    const overall = Number(m.overallTotal ?? (ownTotal + Number(m.profTotal || 0)));
     const stats = m.overallStats || {};
     const grades = stats.gradeCounts || {};
 
